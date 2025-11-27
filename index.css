@@ -1,0 +1,122 @@
+/* ======== FUNDO ======== */
+body {
+  font-family: 'Poppins', sans-serif; /* Define a fonte principal do site */
+  color: #fff; /* Cor padrão do texto */
+  margin: 0; /* Remove margens padrões do navegador */
+  padding: 0; /* Remove espaçamentos padrões */
+  height: 100vh; /* Garante que o body ocupe 100% da altura da tela */
+  background-image: url("images.jpg"); /* Define a imagem de fundo */
+  background-size: cover; /* Faz a imagem cobrir toda a tela */
+  background-position: center; /* Centraliza a imagem */
+  background-repeat: no-repeat; /* Impede que a imagem se repita */
+  background-attachment: fixed; /* Fundo fica fixo mesmo ao rolar a página */
+}
+
+/* Camada escura por cima da imagem de fundo */
+body::before {
+  content: ""; /* Necessário para criar o pseudo-elemento */
+  position: fixed; /* Fica fixo na tela */
+  top: 0;
+  left: 0;
+  width: 100%; /* Ocupa toda a largura */
+  height: 100%; /* Ocupa toda a altura */
+  background: rgba(0, 0, 0, 0.6); /* Cor preta transparente para escurecer */
+  z-index: -1; /* Fica atrás de todo o conteúdo */
+}
+
+/* ======== CABEÇALHO ======== */
+header {
+  background: rgba(0, 0, 0, 0.8); /* Fundo escuro semi-transparente */
+  padding: 20px; /* Espaçamento interno */
+  text-align: center; /* Centraliza o conteúdo */
+  border-bottom: 2px solid #1ec8ff; /* Linha decorativa azul */
+}
+
+header h1 {
+  margin: 0; /* Remove margem padrão */
+  font-size: 2em; /* Aumenta o tamanho do texto */
+  color: #1ec8ff; /* Cor azul neon */
+  letter-spacing: 2px; /* Espaçamento entre letras */
+}
+
+/* ======== MENU ======== */
+nav ul {
+  list-style: none; /* Remove os pontinhos da lista */
+  margin: 10px 0 0 0; /* Espaçamento superior */
+  padding: 0; /* Remove padding padrão */
+  display: flex; /* Deixa itens lado a lado */
+  justify-content: center; /* Centraliza horizontalmente */
+  gap: 25px; /* Espaço entre os itens */
+}
+
+nav ul li a {
+  text-decoration: none; /* Remove o sublinhado */
+  color: white; /* Cor padrão do link */
+  font-weight: bold; /* Deixa o texto mais forte */
+  font-size: 1.1em; /* Aumenta um pouco o tamanho */
+  transition: color 0.3s; /* Suaviza a troca de cor ao passar o mouse */
+}
+
+nav ul li a:hover,
+nav ul li a.ativo {
+  color: #1ec8ff; /* Cor azul ao passar mouse ou quando ativo */
+}
+
+/* ======== CONTEÚDO PRINCIPAL ======== */
+main.conteudo {
+  display: flex; /* Coloca os elementos lado a lado */
+  flex-wrap: wrap; /* Permite quebrar linha se faltar espaço */
+  justify-content: center; /* Centraliza horizontalmente */
+  align-items: center; /* Alinha verticalmente */
+  padding: 60px 20px; /* Espaçamento interno */
+  gap: 40px; /* Espaço entre a imagem e o texto */
+  text-align: left; /* Alinha o texto à esquerda */
+}
+
+.imagem-lado {
+  width: 350px; /* Largura da imagem */
+  border-radius: 15px; /* Bordas arredondadas */
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.8); /* Sombra ao redor */
+}
+
+.texto-lado {
+  max-width: 500px; /* Limita a largura do texto */
+}
+
+.texto-lado h2 {
+  color: #1ec8ff; /* Título azul */
+  font-size: 1.8em; /* Aumenta o tamanho */
+  margin-bottom: 15px; /* Espaço abaixo do título */
+}
+
+.texto-lado p {
+  font-size: 1.1em; /* Texto um pouco maior */
+  line-height: 1.6; /* Espaçamento entre linhas */
+}
+
+/* ======== BOTÃO ======== */
+.botao {
+  display: inline-block; /* Permite padding e margin corretamente */
+  margin-top: 20px; /* Espaço acima do botão */
+  padding: 12px 25px; /* Tamanho do botão */
+  background-color: #1ec8ff; /* Fundo azul */
+  color: #000; /* Texto preto */
+  font-weight: bold; /* Texto em negrito */
+  border-radius: 10px; /* Bordas arredondadas */
+  text-decoration: none; /* Remove sublinhado */
+  transition: 0.3s; /* Suaviza a troca de cor */
+}
+
+.botao:hover {
+  background-color: #fff; /* Fica branco ao hover */
+  color: #1ec8ff; /* Texto azul */
+}
+
+/* ======== RODAPÉ ======== */
+footer {
+  background: rgba(0, 0, 0, 0.8); /* Fundo escuro */
+  text-align: center; /* Centraliza texto */
+  padding: 15px; /* Espaçamento interno */
+  color: #ccc; /* Cor do texto */
+  border-top: 2px solid #1ec8ff; /* Linha decorativa azul no topo */
+}

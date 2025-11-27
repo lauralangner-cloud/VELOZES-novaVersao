@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carros Velozes e Furiosos</title>
+  <link rel="stylesheet" href="carros.css">
+</head>
+
+<body>
+
+  <!-- ======== CABEÇALHO ======== -->
+  <header>
+    <h1>Carros da Franquia Velozes e Furiosos</h1>
+
+    <nav>
+      <ul>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="personagens.html">Personagens</a></li>
+        <li><a href="carros.html" class="ativo">Carros</a></li>
+        <li><a href="filmes.html">Filmes</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ======== GRID DOS CARROS ======== -->
+  <section class="grid">
+
+    <div class="card" data-index="0" data-color="#4da6ff">
+      <img src="skyline.jpg" alt="Nissan Skyline R34">
+      <h2>Nissan Skyline GT-R R34</h2>
+
+      <p class="piloto"><strong>Piloto:</strong> Brian O'Conner</p>
+
+      <p class="descricao">
+        *DROGA, É O BRIAN!*  
+        Ícone máximo do Brian, famoso pelo 2JZ, tração integral e estilo inconfundível.
+      </p>
+    </div>
+
+    <div class="card" data-index="1" data-color="#ff8000">
+      <img src="supra.jpg" alt="Toyota Supra MK4">
+      <h2>Toyota Supra MK4</h2>
+
+      <p class="piloto"><strong>Piloto:</strong> Brian & Dom</p>
+
+      <p class="descricao">
+        Equipado com o lendário motor 2JZ, marcou a corrida clássica entre Brian e Dom no primeiro filme.
+      </p>
+    </div>
+
+    <div class="card" data-index="2" data-color="#b347ff">
+      <img src="spyder.jpg" alt="Eclipse Spyder">
+      <h2>Mitsubishi Eclipse Spyder</h2>
+
+      <p class="piloto"><strong>Piloto:</strong> Roman Pearce</p>
+
+      <p class="descricao">
+        Conversível chamativo e estiloso, perfeito para o Roman e seu carisma caótico.
+      </p>
+    </div>
+
+    <div class="card" data-index="3" data-color="#ff66cc">
+      <img src="CARRO DA SUKI.jpg" alt="Honda S2000 Suki">
+      <h2>Honda S2000 – Suki</h2>
+
+      <p class="piloto"><strong>Piloto:</strong> Suki</p>
+
+      <p class="descricao">
+        O clássico S2000 rosa, famoso pelo visual marcante e presença vibrante em +Velozes +Furiosos.
+      </p>
+    </div>
+
+    <div class="card" data-index="4" data-color="#ff3333">
+      <img src="mazda.jpg" alt="Mazda RX-7">
+      <h2>Mazda RX-7 – Han</h2>
+
+      <p class="piloto"><strong>Piloto:</strong> Han Lue</p>
+
+      <p class="descricao">
+        O RX-7 VeilSide, estiloso e inesquecível, símbolo do carisma tranquilo do Han.
+      </p>
+    </div>
+
+    <div class="card" data-index="5" data-color="#444">
+      <img src="dogde.jpg" alt="Dodge Charger 1970">
+      <h2>Dodge Charger 1970</h2>
+
+      <p class="piloto"><strong>Piloto:</strong> Dominic Toretto</p>
+
+      <p class="descricao">
+        O muscle car mais lendário da saga. Puro torque, pura história, puro *Dom*.
+      </p>
+    </div>
+
+    <div class="card" data-index="6" data-color="#999">
+      <img src="nissan 350z.jpg" alt="Nissan 350Z DK">
+      <h2>Nissan 350Z – DK</h2>
+
+      <p class="piloto"><strong>Piloto:</strong> Takashi “DK”</p>
+
+      <p class="descricao">
+        O rei do drift no Tokyo Drift. Carro de curva, precisão e intimidação.
+      </p>
+    </div>
+
+  </section>
+
+  <!-- ======== MODAL ======== -->
+  <div id="modal" class="modal">
+    <span id="close" class="close">&times;</span>
+
+    <div class="modal-content">
+      <img id="modal-img" class="modal-img">
+
+      <h2 id="modal-title"></h2>
+
+      <div id="modal-text"></div>
+
+      <div class="buttons">
+        <button id="prev">◀ Anterior</button>
+        <button id="next">Próximo ▶</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JS DOS CARROS -->
+  <script src="carros.js"></script>
+
+  <audio id="musica" loop>
+  <source src="zorro do asfalto.mp3.weba" type="audio/mpeg">
+</audio>
+
+<script>
+  const audio = document.getElementById("musica");
+
+  // Se música estava tocando antes, continua
+  if (localStorage.getItem("musicaTocando") === "true") {
+    audio.play();
+  } else {
+    audio.play();
+    localStorage.setItem("musicaTocando", "true");
+  }
+</script>
+
+
+</body>
+</html>

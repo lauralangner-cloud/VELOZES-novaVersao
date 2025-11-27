@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Filmes - Velozes e Furiosos</title>
+  <link rel="stylesheet" href="filmes.css">
+</head>
+<body>
+
+<header>
+  <h1>Filmes da Franquia Velozes e Furiosos</h1>
+  <nav>
+    <ul>
+      <li><a href="index.html">Início</a></li>
+      <li><a href="personagens.html">Personagens</a></li>
+      <li><a href="carros.html">Carros</a></li>
+      <li><a href="filmes.html" class="ativo">Filmes</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <section class="cards-container">
+
+  <div class="card" data-index="0">
+    <img src="Velozes_e_Furiosos_-_Capa.webp" alt="Velozes e Furiosos 1" class="filme-img">
+    <h2>Velozes e Furiosos (2001)</h2>
+    <p>O início da saga que apresentou Brian, Dom e o universo das corridas de rua.</p>
+  </div>
+
+  <div class="card" data-index="1">
+    <img src="velozes e furiosos 2.jpg" alt="+Velozes +Furiosos" class="filme-img">
+    <h2>+Velozes +Furiosos (2003)</h2>
+    <p>Brian e Roman se unem em Miami para derrubar um chefe do crime.</p>
+  </div>
+
+  <div class="card" data-index="2">
+    <img src="velozes e furiosos 3.jpg" alt="Desafio em Tóquio" class="filme-img">
+    <h2>Desafio em Tóquio (2006)</h2>
+    <p>Drift, Tóquio e o icônico Han. Estilo puro.</p>
+  </div>
+
+  <div class="card" data-index="3">
+    <img src="velozes e furiosos 4.webp" alt="Velozes e Furiosos 4" class="filme-img">
+    <h2>Velozes e Furiosos 4 (2009)</h2>
+    <p>O reencontro de Dom e Brian em uma história mais sombria.</p>
+  </div>
+
+  <div class="card" data-index="4">
+    <img src="velkozes e furiosos 5.jpg" alt="Operação Rio" class="filme-img">
+    <h2>Operação Rio (2011)</h2>
+    <p>A equipe no Brasil em um dos filmes mais aclamados.</p>
+  </div>
+
+  <div class="card" data-index="5">
+    <img src="velozes e furiosos 6.jpg" alt="Velozes e Furiosos 6" class="filme-img">
+    <h2>Velozes e Furiosos 6 (2013)</h2>
+    <p>Owen Shaw entra na história e Letty retorna.</p>
+  </div>
+
+  <div class="card" data-index="6">
+    <img src="velozes e furiosos 7.jpg" alt="Velozes e Furiosos 7" class="filme-img">
+    <h2>Velozes e Furiosos 7 (2015)</h2>
+    <p>A despedida emocionante de Paul Walker.</p>
+  </div>
+
+  <div class="card" data-index="7">
+    <img src="velozes e furiosos 8.jpg" alt="Velozes e Furiosos 8" class="filme-img">
+    <h2>Velozes e Furiosos 8 (2017)</h2>
+    <p>Dom manipulado por Cipher e uma das maiores sequências de ação.</p>
+  </div>
+
+  <div class="card" data-index="8">
+    <img src="velozese furiosos 9.jpg" alt="Velozes e Furiosos 9" class="filme-img">
+    <h2>Velozes e Furiosos 9 (2021)</h2>
+    <p>Dom enfrenta seu próprio irmão, Jakob Toretto.</p>
+  </div>
+
+  <div class="card" data-index="9">
+    <img src="velozes e furiosos10.jpg" alt="Velozes e Furiosos 10" class="filme-img">
+    <h2>Velozes e Furiosos 10 (2023)</h2>
+    <p>Dante Reyes chega para buscar vingança pela morte do pai.</p>
+  </div>
+
+</section>
+
+<footer>
+  <p>© 2025 - Site criado por Laura Langner</p>
+</footer>
+
+<!-- MODAL -->
+<div id="modal" class="modal">
+  <div class="modal-content">
+    <span id="close" class="close">×</span>
+    <img id="modal-img" src="" alt="Capa do filme">
+    <h2 id="modal-title"></h2>
+    <p id="modal-text"></p>
+    <iframe id="modal-trailer" width="560" height="315" src="" frameborder="0" allowfullscreen></iframe>
+    <button class="arrow left" id="prev">◀</button>
+    <button class="arrow right" id="next">▶</button>
+  </div>
+</div>
+<script src="filmes.js"></script>
+
+<audio id="musica" loop>
+  <source src="zorro do asfalto.mp3.weba" type="audio/mpeg">
+</audio>
+<script>
+  const audio = document.getElementById("musica");
+
+  // Carrega o tempo salvo
+  const tempoSalvo = localStorage.getItem("tempoMusica");
+
+  if (tempoSalvo) {
+    audio.currentTime = parseFloat(tempoSalvo);
+  }
+
+  // Se deve tocar ou não
+  if (localStorage.getItem("musicaTocando") === "true") {
+    audio.play();
+  }
+
+  // Sempre salva o tempo atual da música
+  setInterval(() => {
+    localStorage.setItem("tempoMusica", audio.currentTime);
+  }, 500);
+</script>
+
+</body>
+</html>

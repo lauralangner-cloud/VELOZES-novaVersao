@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Personagens - Velozes e Furiosos</title>
+  <link rel="stylesheet" href="personagens.css">
+</head>
+<body>
+  <header>
+    <h1>Personagens Principais</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="personagens.html" class="ativo">Personagens</a></li>
+        <li><a href="carros.html">Carros</a></li>
+        <li><a href="filmes.html">Filmes</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="personagens-container">
+
+    <!--LISTA DE CARDS-->
+    <div class="card" data-index="0">
+      <img src="Dominic_Toretto.webp">
+      <h2>Dominic Toretto</h2>
+      <p>O líder da família, conhecido por sua força, lealdade e amor pelos carros. Vive pela adrenalina das corridas e pelos valores que defende.</p>
+    </div>
+
+    <div class="card" data-index="1">
+      <img src="brian.jpg">
+      <h2>Brian O’Conner</h2>
+      <p>DROGA É O BRIAN! Ex-policial que se torna irmão para Dom, habilidoso e leal.</p>
+    </div>
+
+    <div class="card" data-index="2">
+      <img src="letty.jpg">
+      <h2>Letty Ortiz</h2>
+      <p>Letty é pura coragem. Leal ao Dom, habilidosa no volante e forte o suficiente para encarar qualquer situação.</p>
+    </div>
+
+    <div class="card" data-index="3">
+      <img src="MIA.jpg">
+      <h2>Mia Toretto</h2>
+      <p>Irmã de Dom e amor de Brian. Dirige como uma verdadeira Toretto.</p>
+    </div>
+
+    <div class="card" data-index="4">
+      <img src="HAN.jpg">
+      <h2>Han Lue</h2>
+      <p>O HOMI! Calmo até no meio do caos. Drift é só aquecimento pra ele.</p>
+    </div>
+
+    <div class="card" data-index="5">
+      <img src="roman.jpg">
+      <h2>Roman Pearce</h2>
+      <p>Fala muito, corre muito, causa muito — mas sempre ajuda no fim.</p>
+    </div>
+
+    <div class="card" data-index="6">
+      <img src="gisele.jpg">
+      <h2>Gisele Harabo</h2>
+      <p>Ex-Mossad. Precisa falar mais?</p>
+    </div>
+
+    <div class="card" data-index="7">
+      <img src="monica.jpg">
+      <h2>Monica Fuentes</h2>
+      <p>Agente secreta, fria e inteligente. Não brinca em serviço.</p>
+    </div>
+
+    <div class="card" data-index="8">
+      <img src="sean.jpg">
+      <h2>Sean Boswell</h2>
+      <p>Chegou em Tóquio sem saber nada... saiu rei do drift.</p>
+    </div>
+
+    <div class="card" data-index="9">
+      <img src="dk.jpg">
+      <h2>Takashi (DK)</h2>
+      <p>O rei do drift em Tóquio. Ego grande, habilidade maior ainda.</p>
+    </div>
+
+    <div class="card" data-index="10">
+      <img src="tej.jpg">
+      <h2>Tej Parker</h2>
+      <p>Engenheiro, hacker, mecânico… e psicólogo do Roman.</p>
+    </div>
+
+    <div class="card" data-index="11">
+      <img src="luke.jpg">
+      <h2>Luke Hobbs</h2>
+      <p>Um tanque de guerra com crachá. Resolve tudo na força.</p>
+    </div>
+
+  </main>
+
+  <footer>
+    <p>© 2025 - Site criado por Laura Langner</p>
+  </footer>
+
+  <!-- MODAL -->
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <span class="close">×</span>
+      <button class="prev">❮</button>
+      <img id="modal-img">
+      <h2 id="modal-title"></h2>
+      <p id="modal-text"></p>
+      <button class="next">❯</button>
+    </div>
+  </div>
+
+<script>
+  const cards = document.querySelectorAll(".card");
+  const modal = document.getElementById("modal");
+  const modalImg = document.getElementById("modal-img");
+  const modalTitle = document.getElementById("modal-title");
+  const modalText = document.getElementById("modal-text");
+  const closeBtn = document.querySelector(".close");
+  const nextBtn = document.querySelector(".next");
+  const prevBtn = document.querySelector(".prev");
+
+  let currentIndex = 0;
+
+  function abrirCard(i) {
+    currentIndex = i;
+    const card = cards[i];
+    modalImg.src = card.querySelector("img").src;
+    modalTitle.textContent = card.querySelector("h2").textContent;
+    modalText.textContent = card.querySelector("p").textContent;
+    modal.style.display = "flex";
+  }
+
+  cards.forEach((card, index) => {
+    card.addEventListener("click", () => abrirCard(index));
+  });
+
+  closeBtn.addEventListener("click", () => modal.style.display = "none");
+  nextBtn.addEventListener("click", () => abrirCard((currentIndex + 1) % cards.length));
+  prevBtn.addEventListener("click", () => abrirCard((currentIndex - 1 + cards.length) % cards.length));
+  window.addEventListener("click", e => { if (e.target === modal) modal.style.display = "none"; });
+</script>
+
+<audio id="musica" loop>
+  <source src="zorro do asfalto.mp3.weba" type="audio/mpeg">
+</audio>
+
+<script>
+  const audio = document.getElementById("musica");
+
+  // Se música estava tocando antes, continua
+  if (localStorage.getItem("musicaTocando") === "true") {
+    audio.play();
+  } else {
+    audio.play();
+    localStorage.setItem("musicaTocando", "true");
+  }
+</script>
+
+</body>
+</html>

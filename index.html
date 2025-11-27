@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>𝕄𝕖𝕦 𝕊𝕚𝕥𝕖</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+<header>
+    <h1>Velozes e Furiosos</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html" class="ativo">Início</a></li>
+        <li><a href="personagens.html">Personagens</a></li>
+        <li><a href="carros.html">Carros</a></li>
+        <li><a href="filmes.html">Filmes</a></li>
+      </ul>
+    </nav>
+</header>
+
+<main class="conteudo">
+    <img src="Velozes_e_Furiosos_-_Capa.webp" alt="Capa Velozes e Furiosos" class="imagem-lado">
+
+    <div class="texto-lado">
+      <p>
+        Aqui é o lugar onde racha vira tradição, família é prioridade
+        e cobrança boa é assim: <strong>“Você me deve um carro de 10 segundos.”</strong>
+      </p>
+
+      <p>
+        Prepare-se para entrar de vez no universo de <strong>Velozes e Furiosos</strong>,
+      </p>
+
+      <p>
+        Bem-vindo ao mundo onde os motores rugem alto, a gasolina é barata (só nos filmes)
+        e sempre existe aquele momento clássico que faz todo fã pensar:
+        <strong>“Droga, é o Brian!”</strong>
+      </p>
+
+      <a href="personagens.html" class="botao">Explorar →</a>
+    </div>
+</main>
+
+<div class="botoes-navegacao">
+  <a href="filmes.html" class="botao">➡ Filmes</a>
+</div>
+
+<footer>
+  <p>© 2025 - Site criado por Laura Langner</p>
+</footer>
+
+<!-- Script da música -->
+<audio id="musica" loop>
+  <source src="zorro do asfalto.mp3.weba" type="audio/mpeg">
+</audio>
+<script>
+  const audio = document.getElementById("musica");
+
+  // Carrega o tempo salvo
+  const tempoSalvo = localStorage.getItem("tempoMusica");
+
+  if (tempoSalvo) {
+    audio.currentTime = parseFloat(tempoSalvo);
+  }
+
+  // Se deve tocar ou não
+  if (localStorage.getItem("musicaTocando") === "true") {
+    audio.play();
+  }
+
+  // Sempre salva o tempo atual da música
+  setInterval(() => {
+    localStorage.setItem("tempoMusica", audio.currentTime);
+  }, 500);
+</script>
+
+
+</body>
+</html>
